@@ -123,7 +123,7 @@ export default function AiLiveFinderView({ initialProfile }: AiLiveFinderViewPro
             size="lg"
             onClick={() => handleSearch()}
             disabled={loading}
-            className="h-11 px-6 font-bold gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-md"
+            className="h-11 px-6 font-bold gap-2 text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-md"
           >
             {loading ? (
               <>
@@ -156,7 +156,7 @@ export default function AiLiveFinderView({ initialProfile }: AiLiveFinderViewPro
                 disabled={loading}
                 style={{
                   background: profile.customQuery === f.query ? "var(--ink)" : "var(--card)",
-                  color: profile.customQuery === f.query ? "var(--bg)" : "var(--ink)",
+                  color: profile.customQuery === f.query ? "var(--paper)" : "var(--ink)",
                   border: "1px solid var(--line)",
                   borderRadius: 999,
                   padding: "4px 12px",
@@ -440,7 +440,7 @@ export default function AiLiveFinderView({ initialProfile }: AiLiveFinderViewPro
                       <span
                         style={{
                           background: "var(--ink)",
-                          color: "var(--bg)",
+                          color: "var(--paper)",
                           fontSize: "0.75rem",
                           fontWeight: 800,
                           padding: "2px 8px",

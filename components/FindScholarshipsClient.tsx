@@ -52,7 +52,7 @@ export default function FindScholarshipsClient({
               fontWeight: 700,
               cursor: "pointer",
               background: activeTab === "ai-live" ? "var(--ink)" : "transparent",
-              color: activeTab === "ai-live" ? "var(--bg)" : "var(--muted)",
+              color: activeTab === "ai-live" ? "var(--paper)" : "var(--muted)",
               transition: "all 0.15s ease",
             }}
           >
@@ -74,7 +74,7 @@ export default function FindScholarshipsClient({
               fontWeight: 700,
               cursor: "pointer",
               background: activeTab === "directory-matcher" ? "var(--ink)" : "transparent",
-              color: activeTab === "directory-matcher" ? "var(--bg)" : "var(--muted)",
+              color: activeTab === "directory-matcher" ? "var(--paper)" : "var(--muted)",
               transition: "all 0.15s ease",
             }}
           >

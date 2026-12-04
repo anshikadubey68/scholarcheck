@@ -57,7 +57,7 @@ export default function Navbar() {
     } catch (e) {
       console.error("Sign out error:", e);
     }
-    window.location.href = "/login";
+    window.location.href = "/";
   };
 
   const initials = user?.name
