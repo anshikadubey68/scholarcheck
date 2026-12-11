@@ -4,18 +4,35 @@ import { prisma } from "./prisma";
 import bcrypt from "bcryptjs";
 import { headers } from "next/headers";
 
+const cleanEnv = (value?: string) =>
+  value?.trim().replace(/^["']|["']$/g, "").replace(/\/+$/, "");
+
+const resolvedBaseURL =
+  cleanEnv(process.env.BETTER_AUTH_URL) ||
+  cleanEnv(process.env.NEXT_PUBLIC_APP_URL) ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${cleanEnv(process.env.VERCEL_PROJECT_PRODUCTION_URL)}`
+    : undefined) ||
+  "http://localhost:3000";
+
+const googleClientId = cleanEnv(process.env.GOOGLE_CLIENT_ID);
+const googleClientSecret = cleanEnv(process.env.GOOGLE_CLIENT_SECRET);
+const githubClientId = cleanEnv(process.env.GITHUB_CLIENT_ID);
+const githubClientSecret = cleanEnv(process.env.GITHUB_CLIENT_SECRET);
+
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
   secret: process.env.BETTER_AUTH_SECRET || process.env.JWT_SECRET || "scholarcheck-default-fallback-secret-key-32chars-min",
-  baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  baseURL: resolvedBaseURL,
   trustedOrigins: Array.from(
     new Set(
       [
         "http://localhost:3000",
-        process.env.BETTER_AUTH_URL,
-        process.env.NEXT_PUBLIC_APP_URL,
+        resolvedBaseURL,
+        cleanEnv(process.env.BETTER_AUTH_URL),
+        cleanEnv(process.env.NEXT_PUBLIC_APP_URL),
       ].filter((origin): origin is string => Boolean(origin))
     )
   ),
@@ -36,19 +53,19 @@ export const auth = betterAuth({
     },
   },
   socialProviders: {
-    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+    ...(googleClientId && googleClientSecret
       ? {
           google: {
-            clientId: process.env.GOOGLE_CLIENT_ID,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
           },
         }
       : {}),
-    ...(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET
+    ...(githubClientId && githubClientSecret
       ? {
           github: {
-            clientId: process.env.GITHUB_CLIENT_ID,
-            clientSecret: process.env.GITHUB_CLIENT_SECRET,
+            clientId: githubClientId,
+            clientSecret: githubClientSecret,
           },
         }
       : {}),
